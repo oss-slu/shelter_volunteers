@@ -1,0 +1,69 @@
+{
+    "assessed_on": "2026-12-03",
+    "repository": "oss-slu/shelter_volunteers",
+    "source": "Read-only GitHub connector search_prs, fetch metadata, fetch_pr_comments.",
+    "selection": {
+        "query": "is:merged created:2026-09-05..2026-12-03 -author:app/dependabot",
+        "sort": "created",
+        "order": "desc",
+        "topn": 3
+    },
+    "method": {
+        "first_response": "Earliest observed comment or submitted review by another human; exclude the author and bot handles containing [bot].",
+        "durations": "Elapsed UTC seconds from created_at, separately to first other-human response and merged_at.",
+        "missing_values": "null is no observed response, never zero.",
+        "limitations": [
+            "Three recently created merged PRs only; small nonrandom sample, not a population response-time estimate.",
+            "Human account attribution describes accounts, not whether code was assisted by AI.",
+            "No complete community census or branch-protection/access verification.",
+            "PR sampling does not replace source review; code findings in this package are pinned separately to verified main 3239cc03."
+        ]
+    },
+    "pull_requests": [
+        {
+            "number": 488,
+            "url": "https://github.com/oss-slu/shelter_volunteers/pull/488",
+            "title": "ci: limit test workflows to read-only permissions (#478)",
+            "author": "dKhurshid",
+            "created_at": "2026-11-23T04:45:01Z",
+            "merged_at": "2026-11-25T05:57:19Z",
+            "merged_by": "MATHEW-SHERENI",
+            "first_other_human_response_at": "2026-11-25T05:57:03Z",
+            "first_other_human_response_user": "MATHEW-SHERENI",
+            "first_other_human_response_url": "https://github.com/oss-slu/shelter_volunteers/pull/488#pullrequestreview-6052552378",
+            "response_seconds": 177122,
+            "merge_seconds": 177138,
+            "comments_observed": 2
+        },
+        {
+            "number": 487,
+            "url": "https://github.com/oss-slu/shelter_volunteers/pull/487",
+            "title": "test: cover volunteer shift sign-up flows (#482)",
+            "author": "dKhurshid",
+            "created_at": "2026-11-22T07:50:54Z",
+            "merged_at": "2026-11-23T01:24:03Z",
+            "merged_by": "MATHEW-SHERENI",
+            "first_other_human_response_at": "2026-11-23T01:23:49Z",
+            "first_other_human_response_user": "MATHEW-SHERENI",
+            "first_other_human_response_url": "https://github.com/oss-slu/shelter_volunteers/pull/487#pullrequestreview-6015607865",
+            "response_seconds": 63175,
+            "merge_seconds": 63189,
+            "comments_observed": 2
+        },
+        {
+            "number": 486,
+            "url": "https://github.com/oss-slu/shelter_volunteers/pull/486",
+            "title": "README: add Tech Stack and Project Structure sections",
+            "author": "MaxonT",
+            "created_at": "2026-11-20T00:12:52Z",
+            "merged_at": "2026-11-23T01:33:32Z",
+            "merged_by": "MATHEW-SHERENI",
+            "first_other_human_response_at": "2026-11-23T01:33:02Z",
+            "first_other_human_response_user": "MATHEW-SHERENI",
+            "first_other_human_response_url": "https://github.com/oss-slu/shelter_volunteers/pull/486#pullrequestreview-6015653301",
+            "response_seconds": 264010,
+            "merge_seconds": 264040,
+            "comments_observed": 3
+        }
+    ]
+}

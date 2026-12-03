@@ -1,0 +1,26 @@
+{
+    "kicker": "PRODUCT STRATEGY / COVER NOTE",
+    "title": "Product Strategy — Cover Note",
+    "blocks": [
+        {
+            "type": "p",
+            "text": "December 3, 2026 • Shelter Volunteers / OSS-SLU • Version 1.0"
+        },
+        {
+            "type": "p",
+            "text": "This strategy synthesizes the project overview, system-design artifacts, reported strategic review practices and current main revision 3239cc03 using the supplied final-deliverable rubric and Appendix C §3. It centers product direction on dependable shelter staffing and a sustainable handoff."
+        },
+        {
+            "type": "bullets",
+            "items": [
+                "Adds explicit personas, a reconstructed opportunity tree, proposed assumption tests, a bounded adoption plan and a sequenced 90-day roadmap tied to reservation, roster and communication outcomes.",
+                "Distinguishes implemented cookies, waitlists, calendar export and current reminder rendering from incomplete Mongo reminder integration, concurrency safeguards and proposed delivery improvements.",
+                "Reconciles stale architecture/deployment descriptions with current CI, records policy and ownership questions, and defines acceptance evidence rather than asserting unmeasured user benefits."
+            ]
+        },
+        {
+            "type": "p",
+            "text": "No separate earlier Shelter Volunteers Product Strategy draft or instructor feedback was supplied. These changes improve the available project documentation; they do not claim to resolve unseen comments. Historical WWT review descriptions and sprint PR metrics are attributed reports. Direct volunteer/coordinator research, a product baseline and current stakeholder acceptance remain to be confirmed."
+        }
+    ]
+}

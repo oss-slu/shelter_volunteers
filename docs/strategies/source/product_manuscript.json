@@ -1,0 +1,715 @@
+{
+    "filename": "Product_Strategy",
+    "title": "Product Strategy",
+    "subtitle": "Shelter Volunteers | OSS-SLU",
+    "project_brand": "Shelter Volunteers / OSS-SLU",
+    "date": "December 3, 2026",
+    "author": "PREPARE BY MATHEW for OSS-SLU",
+    "revision": "Version 1.0 • Source 3239cc03",
+    "pages": [
+        {
+            "kicker": "01 / STRATEGIC FOUNDATION",
+            "title": "Executive Summary",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "Shelter Volunteers is an open source scheduling application for volunteers and shelter coordinators. It helps people discover shelters that need help, choose shifts and manage commitments, while giving shelter staff a shared view of upcoming coverage. The documented purpose emphasizes periods of inclement weather, when the cost of unclear staffing is especially high. [P1]"
+                },
+                {
+                    "type": "p",
+                    "text": "The strategic direction is to make each booking, cancellation and staffing count dependable before expanding adoption. The current product includes role-based dashboards, capacity and overlap checks, waitlists, recurring schedules and calendar export. Important gaps remain in server-enforced eligibility, concurrent allocation, shelter-scoped roster access and the reminder engine’s connection to MongoDB. Those gaps constrain readiness for a real-user pilot. [P3–P8]"
+                },
+                {
+                    "type": "p",
+                    "text": "The proposed next 90 days after accepted handoff focus first on reliable reservations and privacy boundaries, then a bounded shelter pilot and observable communications, followed by changes supported by measured volunteer and coordinator experience. Sustainable ownership is part of product readiness."
+                },
+                {
+                    "type": "callout",
+                    "title": "Document control",
+                    "text": "Version 1.0 • December 3, 2026. Fall team: Mathew Shereni, Tech Lead; Danial Khurshid and Orhan Koylu, Developers. Source basis: verified main revision 3239cc03f16ca5e65cc1cab6dc910f1ed0a98f0a, November 24, 2026, Chicago time. Proposals and targets require stakeholder acceptance; no successful production rollout or newly completed user study is asserted. [P2]"
+                },
+                {
+                    "type": "p",
+                    "text": "Reading guide: vision (2), users (3), opportunity tree (4), learning (5), market and positioning (6), roadmap (7), architecture (8), adoption (9), metrics (10), risks and open questions (11), research and decision log (12–13). Follows Appendix C §3 and the supplied rubric. [T1]"
+                }
+            ]
+        },
+        {
+            "kicker": "02 / PRODUCT VISION",
+            "title": "Product Vision",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Vision Statement"
+                },
+                {
+                    "type": "p",
+                    "text": "Within one to two years, participating shelters and volunteers can rely on a shared schedule that clearly identifies staffing needs, records valid commitments and communicates changes without depending on one student cohort."
+                },
+                {
+                    "type": "h2",
+                    "text": "Mission"
+                },
+                {
+                    "type": "p",
+                    "text": "Reduce the coordination effort between people willing to volunteer and shelters needing help through clear opportunities, trustworthy commitments and appropriate access to staffing information."
+                },
+                {
+                    "type": "h2",
+                    "text": "Problem Statement"
+                },
+                {
+                    "type": "p",
+                    "text": "The README identifies two connected problems: willing volunteers struggle to know where help is needed, and shelters need visibility into upcoming staffing. A list of opportunities alone does not solve either problem if booking state, waitlist promotion or roster access is unreliable. The product therefore needs a dependable operating loop: publish a shift, reserve a place, cancel when necessary, refill safely and communicate what changed. [P1, P3–P6]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Success Criteria — Proposed"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Correctness: all agreed critical cases for duplicate booking, last-slot contention, closed/past shifts, cancellation and waitlist promotion pass, with no capacity breach in controlled concurrent tests.",
+                        "Privacy: an ordinary volunteer can access only their own commitments; an administrator for shelter A cannot retrieve shelter B’s protected roster or contact information.",
+                        "Usability: at least four of five consenting pilot volunteers complete signup and cancellation unaided and correctly distinguish confirmation from a waitlist entry.",
+                        "Operational trust: the coordinator’s authoritative roster agrees with all ten sampled pilot shifts on confirmed names and counts; discrepancies are investigated before expansion.",
+                        "Continuity: two consenting maintainers demonstrate setup, a synthetic reservation journey and isolated recovery, with integration and incident ownership recorded."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Strategic Principles"
+                },
+                {
+                    "type": "p",
+                    "text": "Treat a confirmed commitment as a promise the system must preserve. Keep staffing need understandable rather than implying a validated emergency score. Use evidence to justify expansion. Preserve simple operations while correcting the boundaries that protect volunteers and shelter workflows. These principles guide prioritization when a requested feature competes with reliability work."
+                }
+            ]
+        },
+        {
+            "kicker": "03 / USER UNDERSTANDING",
+            "title": "User Research and Needs",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Target Users and User Personas"
+                },
+                {
+                    "type": "p",
+                    "text": "Primary users are volunteers choosing shifts and shelter coordinators managing coverage. System administrators and incoming maintainers support access and continuity. The following personas synthesize repository roles and workflows; they are planning tools, not newly interviewed people. [P1–P3]"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Persona / context",
+                        "Goal and pain point",
+                        "Product response"
+                    ],
+                    "rows": [
+                        [
+                            "Volunteer\nOccasional or returning; may use a phone.",
+                            "Find a suitable shift, understand whether a place is confirmed, and cancel without confusing the shelter.",
+                            "Clear dates, shelter and need indicators; explicit confirmation/waitlist outcomes; reliable recovery from failed requests."
+                        ],
+                        [
+                            "Shelter coordinator\nResponsible for upcoming coverage.",
+                            "Publish realistic shifts, identify gaps and know who is coming without reconciling conflicting records.",
+                            "Recurring templates, trustworthy counts, scoped rosters and controlled communication."
+                        ],
+                        [
+                            "System administrator\nManages shelter/admin permissions.",
+                            "Grant appropriate access and keep identity environments consistent; avoid accidental cross-shelter exposure.",
+                            "Explicit resource checks, current permission lookup and documented account bootstrap/recovery."
+                        ],
+                        [
+                            "Incoming maintainer\nInherits an established Python/React service.",
+                            "Locate business rules and operate it confidently; stale diagrams and incomplete integrations create hidden work.",
+                            "Current architecture map, reproducible tests, environment guidance and rehearsed handoff."
+                        ]
+                    ],
+                    "widths": [
+                        0.25,
+                        0.38,
+                        0.37
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "User Needs and Pain Points"
+                },
+                {
+                    "type": "p",
+                    "text": "The strongest documented needs are discovering staffing shortages, managing availability and giving shelters reliable coverage visibility. Code review identifies potential friction in failed signup recovery, eligibility differences, reminder delivery and calendar updates. Their real-world frequency and severity remain unmeasured; implementation defects are not substitutes for volunteer research. [P1, P4–P8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Research Methods"
+                },
+                {
+                    "type": "p",
+                    "text": "Reviewed: project purpose, wireframes, the system-design packet, reported WWT strategic review practices, source code and tests, a historical team metrics report and official alternative-product documentation. Missing: dated volunteer/coordinator interviews, representative task observations, production analytics, attendance records and current acceptance decisions. The WWT article describes a review process but does not supply dated underlying meeting records. [P1–P2, P9–P10]"
+                }
+            ]
+        },
+        {
+            "kicker": "04 / CONTINUOUS DISCOVERY",
+            "title": "Opportunity Solution Tree",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "This reconstructed tree connects the intended staffing outcome to documented opportunities, solution options and proposed assumption tests. Its exact branches are a new synthesis; no earlier product-specific tree was found. Product Talk’s distinction between opportunities, solutions and assumption tests informs the structure. Tests shown here have not been executed for this document. [P1, W3]"
+                },
+                {
+                    "type": "image",
+                    "path": "source/opportunity_tree.png",
+                    "width_inches": 7.1,
+                    "caption": "Figure 1. Proposed opportunity tree, grounded in the project purpose and implemented workflows. It does not establish measured staffing improvement."
+                },
+                {
+                    "type": "h2",
+                    "text": "Decision Logic"
+                },
+                {
+                    "type": "p",
+                    "text": "Start with the opportunity that prevents a trustworthy staffing decision. If two volunteers can reserve the last place, adding more recruitment traffic increases confusion. If an administrator can view another shelter’s roster, broader onboarding expands an incorrect access boundary. Fix those constraints before evaluating whether reminders or a faster phone flow improve participation. [P4–P6]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Continuous Discovery Rhythm"
+                },
+                {
+                    "type": "p",
+                    "text": "Propose one coordinator workflow review every two-week sprint, plus an observed volunteer task when participants are available. Record role, date, consent, observation, interpretation, confidence and resulting decision in a dated note. Keep private contact details out of public issues. Update this tree at sprint review and identify what evidence would change the chosen solution."
+                }
+            ]
+        },
+        {
+            "kicker": "05 / LEARNING AND ALIGNMENT",
+            "title": "Experimental Learnings and Stakeholder Alignment",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Evidence and Lessons Learned"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Activity / evidence",
+                        "What it establishes",
+                        "Implication"
+                    ],
+                    "rows": [
+                        [
+                            "Reported WWT strategic reviews. [P2]",
+                            "The leadership article describes progress reviews, user-flow observations, professional feedback and backlog refinement; raw dated notes were not inspected.",
+                            "Continue structured reviews but retain dated decisions and separate engineering advice from validation by shelter users."
+                        ],
+                        [
+                            "Historical sprint metrics, November 2 report. [P10]",
+                            "Shelter non-Dependabot merges changed from five to four; current-team merges from four to three. Median creation-to-merge changed from 50.3 to 2.7 hours in small samples.",
+                            "Work type and older PRs affect counts. These results do not measure first response, shelter adoption or improved staffing."
+                        ],
+                        [
+                            "Current implementation and checked-in tests. [P4–P8]",
+                            "Signup recovery, waitlists, calendars and reminder rendering have tests. Missing reminder repository methods and non-atomic reservations remain visible in code.",
+                            "A tested helper or mock does not establish an end-to-end workflow. Require integration and failure-case evidence before promising the benefit."
+                        ]
+                    ],
+                    "widths": [
+                        0.25,
+                        0.39,
+                        0.36
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Next Assumption Tests — Proposed"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Observe five volunteers choosing, booking and cancelling synthetic shifts. Compare a clearer confirmation/waitlist explanation with the existing presentation; capture completion, confusion and recovery.",
+                        "Use two simultaneous last-slot requests, duplicate submissions and a cancellation/promotion race. The invariant is at most the allowed number of confirmed commitments, with a consistent queue.",
+                        "Exercise reminder persistence, partial recipient failure, scheduler restart, a late signup and a changed shift. Record each intended recipient and outcome rather than inferring delivery from a shift flag."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Stakeholder Alignment"
+                },
+                {
+                    "type": "p",
+                    "text": "Participating shelter representatives decide scheduling, eligibility, cancellation and communication policy. Maintainers own implementation feasibility, privacy boundaries and technical readiness. WWT and OSS-SLU provide engineering/continuity support subject to confirmed commitments. Volunteers inform clarity and accessibility. The Tech Lead records decisions, dissent and owner acceptance; no fresh stakeholder sign-off is claimed."
+                }
+            ]
+        },
+        {
+            "kicker": "06 / MARKET AND POSITIONING",
+            "title": "Market and Competitive Analysis",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Existing Solutions"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Alternative",
+                        "Strength / fit question",
+                        "Positioning consequence"
+                    ],
+                    "rows": [
+                        [
+                            "Spreadsheets, email and phone coordination",
+                            "Flexible familiar tools are a reasonable comparison baseline. Their use by particular participating shelters was not established in the reviewed evidence.",
+                            "Observe actual coordination before claiming replacement savings; compare against the shelter’s real process."
+                        ],
+                        [
+                            "SignUpGenius",
+                            "Official nonprofit materials describe volunteer signups and reminders. The required cross-shelter staffing and scoped-privacy workflow was not evaluated hands-on. [W1]",
+                            "Benchmark signup friction and communication clarity. Custom development must justify its maintenance cost through a demonstrated workflow need."
+                        ],
+                        [
+                            "VolunteerLocal",
+                            "Official documentation describes shifts, capacity, scheduling and communication. Its product fit and operating cost for this project were not tested. [W2]",
+                            "Compare configuration of a supported volunteer platform with maintaining custom software; retain only distinctions that stakeholders actually value."
+                        ]
+                    ],
+                    "widths": [
+                        0.2,
+                        0.43,
+                        0.37
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Market Opportunity"
+                },
+                {
+                    "type": "p",
+                    "text": "The immediate opportunity is an explicitly documented need to coordinate shelter staffing, especially when demand changes during severe weather. Existing scheduling code, domain rules and volunteer-facing screens create a foundation, but they do not establish current adoption or market size. The first market is a bounded group of participating shelters and volunteers with confirmed support. No growth forecast, willingness-to-pay result or regional deployment is inferred. [P1]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Product Positioning — Value Proposition"
+                },
+                {
+                    "type": "p",
+                    "text": "For volunteers and shelter coordinators who need a clear view of where help is needed and which shifts are confirmed, Shelter Volunteers is a shared scheduling tool connecting shelter opportunities, staffing counts and personal commitments. Its proposed distinction is a coordinated shelter network with locally appropriate workflow rules and open source stewardship. That value must be demonstrated against the cost and risk of maintaining it."
+                },
+                {
+                    "type": "h2",
+                    "text": "Key Features and Benefits"
+                },
+                {
+                    "type": "p",
+                    "text": "Need-based shift ordering helps volunteers identify gaps; capacity and overlap checks protect valid bookings; waitlists can refill cancellations; recurring templates reduce repeated setup; personal commitments and calendar export support follow-through. These capabilities exist in code, with important reliability qualifications. Reminders are an incomplete integration, and the contact-volunteers modal is a placeholder rather than a working broadcast service. [P3–P8]"
+                }
+            ]
+        },
+        {
+            "kicker": "07 / PRODUCT DIRECTION",
+            "title": "Product Roadmap",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Current Release — Launch Sprint / Sprint 7 Review"
+                },
+                {
+                    "type": "p",
+                    "text": "Theme: establish reliable scheduling and handoff readiness. Present in source: shelter discovery, role dashboards, recurring schedules, commitments, cancellation, FIFO waitlists, profiles and one-time calendar export. Browser cookie sessions and local-admin access are implemented. The reminder engine and SendGrid adapter exist, but required Mongo repository operations are missing. Presence in the repository does not establish client acceptance or deployment. [P3–P8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Next Release — Proposed, Days 1–30 After Accepted Handoff"
+                },
+                {
+                    "type": "p",
+                    "text": "Theme: reliable reservations and appropriate access. The maintainer pair confirms eligibility and roster policies with shelter representatives, fixes manual waitlist approval, enforces shift/resource scope and implements safe allocation under concurrent requests. Complete reminder persistence and demonstrate controlled failures. Gate pilot access on critical privacy, capacity, cancellation and recovery evidence."
+                },
+                {
+                    "type": "h2",
+                    "text": "Future — Proposed, Days 31–90"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Window / owner",
+                        "Outcome",
+                        "Evidence to proceed"
+                    ],
+                    "rows": [
+                        [
+                            "Days 31–60\nProduct lead + shelter liaison",
+                            "Bounded pilot with agreed shelters and volunteers; roster reconciliation, phone workflow observation and reminder outcome collection.",
+                            "Correct core state and access; named support coverage; matching rosters across ten sampled shifts."
+                        ],
+                        [
+                            "Days 61–90\nMaintainer pair + participants",
+                            "Improve measured signup friction and notification reliability; independently rehearse release, rollback and recovery.",
+                            "Volunteer task results, manageable support demand, an accepted environment and two capable stewards."
+                        ]
+                    ],
+                    "widths": [
+                        0.24,
+                        0.42,
+                        0.34
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Not on Roadmap (and Why)"
+                },
+                {
+                    "type": "p",
+                    "text": "Native mobile apps, automated weather-driven allocation and multi-region expansion introduce scope before the shared reservation model is proven. Guest case management and sensitive resident records serve a different purpose. Certified service-hour reporting requires attendance evidence the current impact view does not collect. Live calendar synchronization, SMS broadcasts and extensive analytics remain discovery candidates until demand, consent, costs and maintainer capacity justify them."
+                },
+                {
+                    "type": "callout",
+                    "title": "Decision framework",
+                    "text": "Protect privacy and reservation invariants first. Rank remaining work by observed task frequency, effect on staffing decisions, confidence in the evidence and ongoing operating cost. The 90-day sequence assumes feature-development capacity beyond community support; assignment dates are not a promise that an unassigned team can deliver it. Record what would change each priority."
+                }
+            ]
+        },
+        {
+            "kicker": "08 / TECHNICAL FOUNDATION",
+            "title": "Technical Approach",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Architecture Overview"
+                },
+                {
+                    "type": "p",
+                    "text": "A React client calls a Flask API. Domain models and use cases separate scheduling rules from MongoDB repositories. Identity uses Google or GetHelp, plus a separate local-admin credential path. An in-process APScheduler job invokes reminder logic and a SendGrid adapter. Docker, Caddy and image-build workflows provide deployment scaffolding; actual hosting and recovery remain unverified. [P3, P6, P9]"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Choice / constraint",
+                        "User value",
+                        "Trade-off and direction"
+                    ],
+                    "rows": [
+                        [
+                            "Use cases receive repository adapters",
+                            "Capacity, overlap and queue rules can be exercised without a live database.",
+                            "Mocked behavior can hide adapter mismatches. Add real-database cases for reservation and reminder boundaries."
+                        ],
+                        [
+                            "MongoDB collections keyed by IDs and email",
+                            "Supports shelters, shifts, commitments, profiles, waitlists and permissions.",
+                            "Cross-collection consistency is application work. Unique indexes address duplicate entries; capacity also needs atomic allocation and failure recovery."
+                        ],
+                        [
+                            "Cookie sessions and current permission lookup",
+                            "HttpOnly one-hour browser cookies reduce token exposure to frontend scripts; access can follow stored permissions.",
+                            "Same-site HTTPS, exact CORS origins and a custom CSRF header must work through the actual ingress. Logout clears the cookie but does not revoke issued tokens."
+                        ],
+                        [
+                            "In-process reminder scheduler",
+                            "Avoids a separate worker service for a small deployment.",
+                            "A process-local lock and one-worker assumption limit coordination. Recipient-level outcomes, claims and catch-up behavior add reliability but require an operator."
+                        ]
+                    ],
+                    "widths": [
+                        0.24,
+                        0.37,
+                        0.39
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Technical Constraints"
+                },
+                {
+                    "type": "p",
+                    "text": "Production Docker uses Python 3.9 while current test CI specifies 3.10; validate parity. Image builds target /shelter and /shelter/api, while standalone Compose/Caddy examples retain placeholder domains. GetHelp registration uses a QA URL; environment alignment requires an explicit decision. Two HTTP clients and legacy WorkShift code complicate maintenance. [P7, P9]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Technical Risks"
+                },
+                {
+                    "type": "p",
+                    "text": "The architecture packet is a useful map but some authentication and deployment diagrams are stale. Current main removed the former deployment workflow and separates tests from image attestation/publishing; the calling build workflow does not explicitly depend on test jobs. Do not infer successful deployment, enforced checks or certified supply-chain assurance from workflow names. [P9]"
+                }
+            ]
+        },
+        {
+            "kicker": "09 / IMPLEMENTATION REALITY",
+            "title": "Go-to-Market and Adoption",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Launch Plan"
+                },
+                {
+                    "type": "p",
+                    "text": "Treat launch as a shelter-coordinated pilot. Confirm which organization owns service operation, who can publish shifts and who can approve readiness. Invite volunteers through channels controlled by participating shelters after synthetic acceptance checks pass. Broader promotion depends on an accepted support plan; neither a public deployment nor specific host commitment was verified."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Prepare: agree a bounded shelter group, signup eligibility, capacity and cancellation rules, timezone, contact/privacy policy and a manual continuity procedure. Capture the coordinator’s real baseline process.",
+                        "Rehearse: publish recurring and single shifts; sign up, cancel, fill from the queue and inspect results from two volunteers and two shelter administrators. Exercise rejected and repeated requests, closed shifts and partial failures.",
+                        "Pilot: propose two weeks of supported use, with at least five consenting volunteers and ten sampled shifts where feasible. Record task observations, roster discrepancies, support requests and communication outcomes.",
+                        "Expand: the shelter liaison accepts operational evidence, maintainers accept support ownership and remaining risk has an accountable owner. Narrow or extend the pilot when these conditions are unmet."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "User Onboarding"
+                },
+                {
+                    "type": "p",
+                    "text": "Volunteers receive a short guide explaining shelter selection, local time, confirmation versus waitlist, cancellation and calendar limitations. Coordinators receive a separate walkthrough of templates, capacity, rosters and permission boundaries. Check phone layouts, keyboard navigation, error recovery and time interpretation with participants. Provide a named support route that does not require GitHub."
+                },
+                {
+                    "type": "h2",
+                    "text": "Operational Readiness"
+                },
+                {
+                    "type": "p",
+                    "text": "Validate the real HTTPS/domain/subpath and identity environment together. Rehearse a MongoDB backup and isolated restore, including permissions, commitments and waitlist ordering; calendar export is not backup. A /health response only proves the handler answered, not that booking, database access or reminders work. Confirm staffing-critical manual fallback and recovery ownership with participating shelters. [P8–P9]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Adoption Trade-off"
+                },
+                {
+                    "type": "p",
+                    "text": "A supported small pilot may produce slower apparent growth but reveals whether the core workflow helps coordinators. Public invitations before access, state and communications are dependable increase operational support pressure. Choose expansion based on observed value and readiness rather than counts of merged features."
+                }
+            ]
+        },
+        {
+            "kicker": "10 / OUTCOME MEASUREMENT",
+            "title": "Go-to-Market and Adoption — Success Metrics",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "No current product baseline or measured staffing improvement was established. All thresholds below are proposed pilot targets, to be agreed with participating shelters. Distinguish a confirmed booking from actual attendance and email-provider acceptance from inbox receipt."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Metric / definition",
+                        "Baseline and proposed target",
+                        "Owner / cadence"
+                    ],
+                    "rows": [
+                        [
+                            "Signup and cancellation task success\nParticipant completes the intended workflow unaided and explains the result.",
+                            "Unknown. At least four of five consenting volunteers succeed; record phone/timezone/error barriers and the small sample.",
+                            "Product lead; before wider invitations."
+                        ],
+                        [
+                            "Reservation correctness\nCritical capacity, duplicate, eligibility and queue cases pass.",
+                            "Code gaps observed; no executed baseline. All agreed critical cases must pass, including simultaneous last-slot and cancellation/promotion races.",
+                            "Technical lead + reviewer; every release."
+                        ],
+                        [
+                            "Roster agreement\nConfirmed names/counts agree with an agreed coordinator record.",
+                            "Unknown. All ten sampled pilot shifts agree; investigate every mismatch. Keep the comparison private and controlled.",
+                            "Shelter champion; each pilot week."
+                        ],
+                        [
+                            "Roster privacy\nOwn-user and shelter-resource checks deny every defined unauthorized request.",
+                            "Code gaps observed. Require all volunteer A/B and shelter A/B acceptance cases to pass; any failure blocks expansion.",
+                            "Maintainer pair; each release."
+                        ],
+                        [
+                            "Reminder observability\nIntended recipient/message has a recorded outcome or actionable error.",
+                            "End-to-end integration incomplete. Track every intended attempt; no duplicate sends in controlled retry tests; failed work recoverable.",
+                            "Integration owner; daily in pilot."
+                        ],
+                        [
+                            "Coordinator effort / coverage\nTime reconciling a roster; proportion of shifts meeting agreed staffing minimum by a defined cutoff.",
+                            "Unknown. Establish two-week baseline before setting improvement thresholds. Coverage reflects volunteer availability as well as software.",
+                            "Shelter liaison; sprint review."
+                        ]
+                    ],
+                    "widths": [
+                        0.29,
+                        0.48,
+                        0.23
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Measurement and Decisions"
+                },
+                {
+                    "type": "p",
+                    "text": "Use minimal, consented operational data and aggregate findings in public reports. Review every sprint: continue, narrow, revise or stop, with reasons. If roster state is unreliable, fix invariants before dashboards; if volunteers cannot explain waitlists, improve clarity before outreach. Attendance and no-show outcomes require a separate agreed collection process and cannot be reconstructed from scheduled hours."
+                }
+            ]
+        },
+        {
+            "kicker": "11 / RISKS AND DECISIONS",
+            "title": "Risks and Mitigation",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "Impact and probability ratings are qualitative planning judgments from source review, not observed incident rates."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Risk / impact / probability",
+                        "Mitigation and acceptance evidence",
+                        "Proposed owner"
+                    ],
+                    "rows": [
+                        [
+                            "Cross-user or cross-shelter roster access\nHigh / High",
+                            "Resolve shift to its shelter, enforce owner/resource scope and minimize returned fields; test two volunteers and two shelter admins. [P5]",
+                            "Backend lead + reviewer"
+                        ],
+                        [
+                            "Overfilled, duplicate or ineligible booking\nHigh / High",
+                            "Agree eligibility, apply it on the server and implement atomic allocation with duplicate safeguards and rollback; exercise concurrent requests. [P4]",
+                            "Backend maintainer"
+                        ],
+                        [
+                            "Waitlist actions inconsistent with confirmation\nHigh / Medium",
+                            "Reproduce/fix manual approval’s object/dictionary mismatch; verify FIFO conflict handling, cutoff rules and cancellation/promotion outcomes. [P4]",
+                            "Scheduling maintainer"
+                        ],
+                        [
+                            "Missed or repeated reminders\nHigh / High",
+                            "Complete repository operations; track recipient outcomes, retries, restarts and late bookings; define accepted reminder policy. [P6]",
+                            "Integration owner"
+                        ],
+                        [
+                            "Environment or operational failure\nHigh / Medium",
+                            "Verify identity endpoints, HTTPS/subpath, runtime parity and isolated restore. Confirm host, support and manual continuity ownership. [P7, P9]",
+                            "Release owner + shelter liaison"
+                        ],
+                        [
+                            "Weak adoption / lost maintainer capacity\nHigh / Medium",
+                            "Observe actual tasks, limit the pilot, appoint two stewards and reduce expansion when support coverage drops.",
+                            "Product lead + OSS-SLU"
+                        ]
+                    ],
+                    "widths": [
+                        0.3,
+                        0.5,
+                        0.2
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Open Questions"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Shelter representatives: which profiles, qualifications, cutoffs and cancellation rules determine eligibility? Is the queue allowed before a shift is full, and when should promotion stop?",
+                        "Shelter representatives: who may see volunteer names/contact details, which reminders are expected, and what is the manual staffing fallback during outages?",
+                        "OSS-SLU/technical partners: who accepts hosting, identity-environment choices, costs, incident coverage and restoration responsibility?",
+                        "Product lead: what dated user observations, draft feedback and current stakeholder decisions can be added to the evidence register?"
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Resolve booking policy, roster scope and operational ownership before widening access. Document the owner, decision date, rationale and release implications. No current sign-off is supplied by the reviewed sources."
+                }
+            ]
+        },
+        {
+            "kicker": "12 / APPENDIX",
+            "title": "Appendix — Research Data and Decision Log",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Research Data and Source Basis"
+                },
+                {
+                    "type": "p",
+                    "text": "Local source paths refer to verified main revision 3239cc03f16ca5e65cc1cab6dc910f1ed0a98f0a. Source root: https://github.com/oss-slu/shelter_volunteers/tree/3239cc03f16ca5e65cc1cab6dc910f1ed0a98f0a . The earlier checkout was November 8; current-main changes in CI and reminder rendering were reviewed separately before this synthesis."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[P1] README.md: project overview and setup; wireframes/README.md and existing screens. Purpose and workflow intent, not measured adoption.",
+                        "[P2] CONTRIBUTORS.md: Fall roster; .github/blog/WWT_Strategic_Meetings_Leadership.md: reported strategic review practices, added in December 2025. Dated underlying meeting records and raw feedback were unavailable.",
+                        "[P3] server/application/app.py; domains/{service_shift,service_commitment,user_info}.py; domains/authorization/user_permission.py; client_app/src/App.js; repository/mongo/. Architecture and entity/role boundaries.",
+                        "[P4] server/use_cases/add_service_commitments.py; delete_service_commitment.py; waitlist/{join_waitlist,promote_from_waitlist}.py; application/rest/waitlist.py; repository/mongo/service_commitments.py. Booking/promotion logic and manual-approval mismatch.",
+                        "[P5] server/application/rest/service_commitment.py: fetch_service_commitments; service_shifts.py: user_info route; shelter_admin_permission_required.py; domains/authorization/user_permission.py: has_access. Ownership and resource scope."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Decision Log — Proposed December 3, 2026"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Decision",
+                        "Rationale / revisit condition"
+                    ],
+                    "rows": [
+                        [
+                            "D1: Reservation and roster boundaries before growth",
+                            "They underpin the product promise. Revisit after critical access/state acceptance evidence."
+                        ],
+                        [
+                            "D2: Complete and observe reminders before promising delivery",
+                            "Adapter and engine presence do not close missing persistence or retry behavior. Revisit after failure/restart rehearsal."
+                        ],
+                        [
+                            "D3: Bounded shelter pilot first",
+                            "Current adoption and operating capacity are unknown. Revisit with participant evidence and assigned support."
+                        ],
+                        [
+                            "D4: Keep calendar export and impact claims narrow",
+                            "One-time export does not synchronize; scheduled duration does not prove attendance. Revisit when validated demand and evidence support more."
+                        ]
+                    ],
+                    "widths": [
+                        0.38,
+                        0.62
+                    ]
+                }
+            ]
+        },
+        {
+            "kicker": "13 / APPENDIX",
+            "title": "Appendix — Sources and Handoff Guidance",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Technical and External Sources"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[P6] server/use_cases/reminders/trigger_shift_reminders.py; repository/mongo/service_shifts.py; scheduler/reminder_scheduler.py; reminder_email/{email_service,reminder_handler}.py and templates/. Missing persistence, send outcomes and current escaped Jinja rendering.",
+                        "[P7] server/authentication/{browser_session,local_admin}.py; application/rest/{login,token_required}.py; client_app/src/components/authentication/SignUp.js. Cookie/local-admin behavior and identity-environment constraints.",
+                        "[P8] client_app/src/utils/shiftCalendar.js; components/volunteer/{ShiftSignUp,Impact}.js; components/shelter/ContactVolunteersModal.js; corresponding tests. Calendar is a one-time export; scheduled hours are not attendance; contact messaging is a placeholder.",
+                        "[P9] docs/SYSTEM_DESIGN.md; docker-compose.prod.yml; docker_files/server/Dockerfile.prod; .github/workflows/{pytest,node.js,build-attest,sync-staging-main}.yml; server/tests/conftest.py. Design claims are reconciled with current code; application tests were not executed for this documentation task.",
+                        "[P10] Team Metric Report DPG.docx, “Team Performance & Sprint Metrics,” November 2, 2026, supplied in the local course folder. Historical provisional PR counts and merge lead times, not user outcomes.",
+                        "[W1] SignUpGenius, nonprofit volunteer management: https://www.signupgenius.com/how-to-use/nonprofit-volunteer-management (accessed December 3, 2026).",
+                        "[W2] VolunteerLocal, official User Guide: https://volunteerlocal.zendesk.com/hc/en-us/categories/6090722576283-User-Guide (accessed December 3, 2026). Alternative-fit statements are inferences, not trial results.",
+                        "[W3] Product Talk, Discovering Solutions: https://www.producttalk.org/discovering-solutions/ (accessed December 3, 2026). Outcome/opportunity/solution/assumption framework.",
+                        "[T1] Supplied Product Strategy.pdf and Open Source with SLU, Appendix C §3: https://github.com/oss-slu/handbook_tech_lead/blob/main/C.%20Templates.md . Retrieved template blob 10512f3d4da5296947b3e63fd44e644474b98b5c."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Future Tech Lead — First Actions"
+                },
+                {
+                    "type": "p",
+                    "text": "Refresh the architecture against the release SHA; confirm signup, queue and roster rules with a shelter representative; convert accepted decisions into small issues with an owner and observable acceptance criteria. From server/, run PYTHONPATH=. python -m pytest and record passed, failed and skipped cases, including Mongo container availability. Run CI=true npm test --prefix client_app -- --watchAll=false and npm run build --prefix client_app for the relevant release."
+                },
+                {
+                    "type": "p",
+                    "text": "Before accepting operation, demonstrate setup, role/resource checks, last-slot allocation, a cancellation/promotion and isolated restore. Record hosting, MongoDB, Google/GetHelp and SendGrid owners and approved private access-transfer steps. The companion Community Strategy defines reviewer coverage, participation and succession. Keep the remaining evidence gaps and next discovery session visible."
+                }
+            ]
+        }
+    ]
+}

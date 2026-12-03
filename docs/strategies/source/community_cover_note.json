@@ -1,0 +1,26 @@
+{
+  "kicker": "COVER NOTE / COMMUNITY STRATEGY",
+  "title": "Community strategy cover note",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "December 3, 2026 • Shelter Volunteers / OSS-SLU • Version 1.0"
+    },
+    {
+      "type": "p",
+      "text": "This strategy turns existing contribution rules, cross-team onboarding, conduct guidance and documented process concerns into a practical plan for continuity. It adds contributor personas, non-code pathways, a staged journey, proposed support coverage, clear decision rights, a 90-day plan and a staging handoff rehearsal."
+    },
+    {
+      "type": "p",
+      "text": "The evidence reflects verified main revision 3239cc0 rather than the older working checkout. Fall work includes the contributor roster, architecture artifacts, booking and calendar improvements, expanded sign-up tests, README structure guidance and restricted test-workflow permissions. Historical WWT material is attributed to its earlier work, without presenting it as newly completed Fall engagement."
+    },
+    {
+      "type": "p",
+      "text": "The supplied metrics report separates current-team work from wider repository activity and identifies early review readiness and deployment verification as follow-up needs. This version responds with independent review coverage, exact checks, skipped-test reporting and observed staging acceptance. Local Git metrics distinguish bot handles and author aliases; a separate three-PR sample documents response evidence without claiming a population baseline."
+    },
+    {
+      "type": "p",
+      "text": "No separate prior Community Strategy draft, draft-review feedback or Community Building Checkpoint was supplied. These are concrete improvements over available evidence, not invented feedback resolution. Confirm owner commitments, conduct-contact coverage and operational handoff acceptance before final submission."
+    }
+  ]
+}

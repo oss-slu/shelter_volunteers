@@ -1,0 +1,770 @@
+{
+    "filename": "Community_Strategy",
+    "title": "Community Strategy",
+    "subtitle": "Shelter Volunteers | OSS-SLU",
+    "project_brand": "Shelter Volunteers / OSS-SLU",
+    "date": "December 3, 2026",
+    "author": "PREPARE BY MATHEW for OSS-SLU",
+    "revision": "Version 1.0 • Source 3239cc0",
+    "pages": [
+        {
+            "kicker": "01 / STRATEGIC FOUNDATION",
+            "title": "Build continuity around reliable volunteer scheduling",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Executive Summary"
+                },
+                {
+                    "type": "p",
+                    "text": "Shelter Volunteers helps people find and manage shifts while giving shelter coordinators visibility into staffing needs. Its community must connect operational experience with software maintenance, particularly when severe weather makes dependable scheduling more important. The strategic priority is a small, capable group that can support reliable booking, appropriately scoped rosters and a verified staging handoff."
+                },
+                {
+                    "type": "p",
+                    "text": "The Fall roster names Mathew Shereni, Danial Khurshid and Orhan Koylu. Contribution guidance, a published conduct policy, cross-team onboarding and architecture documentation already exist. Historical metrics and a three-PR live sample show collaboration, but do not establish adoption, sentiment or a typical response time. All sampled human reviews came from Mathew, making distributed review capacity a practical priority. [C1–C5]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Community Vision • Vision Statement"
+                },
+                {
+                    "type": "p",
+                    "text": "Within one to two years, shelter representatives and successive OSS-SLU maintainers can improve volunteer scheduling together, supported by shared knowledge, accessible participation and two capable technical stewards."
+                },
+                {
+                    "type": "h2",
+                    "text": "Community Goals"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Establish a consenting maintainer pair and backup coverage before handoff.",
+                        "Within 90 days, support two first contributions, including one non-code contribution.",
+                        "Target substantive human replies within three working days using five shared maintenance hours weekly."
+                    ]
+                },
+                {
+                    "type": "callout",
+                    "title": "Document status",
+                    "text": "December 3, 2026 • Version 1.0 • Source 3239cc0, verified against remote main. Targets, proposed owners and operational acceptance require confirmation."
+                }
+            ]
+        },
+        {
+            "kicker": "02 / COMMUNITY UNDERSTANDING",
+            "title": "Invite people who can improve the real workflow",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Target Community Members • Contributor Personas"
+                },
+                {
+                    "type": "p",
+                    "text": "These role-based personas guide support; they are not additional interviewed people. Recruitment should follow concrete needs in scheduling correctness, privacy, usability and maintenance. The user and developer communities overlap, but participation should not require becoming a programmer."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "First-time OSS contributor: a student or volunteer seeking practical learning and social impact. Needs a small task, clear success criteria and a mentor. Barriers include Python/JavaScript setup and unfamiliar review practices. Offer one scoped issue, synthetic fixtures and an optional orientation.",
+                        "Experienced developer or returning maintainer: wants meaningful technical work with understandable boundaries. Needs architecture, expected behavior and dependable checks. Barriers include old instructions and deployment assumptions. Offer a walkthrough, targeted regression work and shadow review before independent responsibility.",
+                        "Documentation, accessibility or domain contributor: brings writing, usability or shelter-workflow experience. Needs a task that can be completed without privileged infrastructure access. Offer synthetic screens, a plain-language checklist and a maintainer who translates observations into tracked changes."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "User Personas"
+                },
+                {
+                    "type": "p",
+                    "text": "Volunteers need clear dates, shift availability, commitments, cancellation and waitlist expectations. Shelter coordinators need appropriate access to their staffing information. System administrators need dependable configuration and accountable access changes. Invite optional feedback through an agreed liaison, with no requirement to create a GitHub account. Do not involve shelter guests or collect sensitive service-user information merely to meet a participation target. [C1, C8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Success Metrics"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Current evidence",
+                        "Proposed outcome by day 90"
+                    ],
+                    "rows": [
+                        [
+                            "Three sampled PRs reviewed by Mathew; full reviewer population unknown.",
+                            "Two maintainers can review and release; ordinary changes receive an approval from someone other than the author."
+                        ],
+                        [
+                            "First-contribution completion and retention baselines unavailable.",
+                            "Two first contributions, one non-code; both contributors invited to a second task."
+                        ],
+                        [
+                            "Bounded response sample only; no complete response baseline.",
+                            "At least 90% of requests receive substantive human responses within three working days."
+                        ]
+                    ],
+                    "widths": [
+                        0.52,
+                        0.48
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Measure outcomes with counts, dates and pending work. Attendance is not a proxy for contribution quality, and a small dependable group may serve the product better than a large unsupported audience."
+                }
+            ]
+        },
+        {
+            "kicker": "03 / COMMUNITY HEALTH",
+            "title": "Separate activity, responsiveness and adoption",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Health Assessment • Current State"
+                },
+                {
+                    "type": "p",
+                    "text": "Metrics use all commits reachable from verified main revision 3239cc0, dated November 24 in Chicago. Counts are filtered by committer time through December 3. A name-based bot heuristic distinguishes automated handles, not verified human authorship. Aliases and an AI-model-style historical author name prevent unique-person claims. [C3]"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Window",
+                        "All / merge commits",
+                        "Non-bot / bot nonmerge",
+                        "Non-bot name strings"
+                    ],
+                    "rows": [
+                        [
+                            "All history",
+                            "1,487 / 272",
+                            "1,207 / 8",
+                            "43"
+                        ],
+                        [
+                            "90 dates: Sep 5–Dec 3",
+                            "89 / 31",
+                            "50 / 8",
+                            "12"
+                        ],
+                        [
+                            "30 dates: Nov 4–Dec 3",
+                            "44 / 14",
+                            "29 / 1",
+                            "9"
+                        ]
+                    ],
+                    "widths": [
+                        0.28,
+                        0.23,
+                        0.27,
+                        0.22
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Active contributors: nine non-bot author-name strings appear in the 30-day window; unique active people remain unverified. Community size: current product users, shelter organizations, downloads, followers, forum membership and meeting attendance were not established. Engagement appears active at a small project scale, based on code, documentation and infrastructure changes, rather than a measured membership population."
+                },
+                {
+                    "type": "h2",
+                    "text": "Strengths"
+                },
+                {
+                    "type": "p",
+                    "text": "The repository provides contribution rules, issue templates, a conduct policy and a cross-team guide. Recent PRs include onboarding improvements, mocked sign-up tests and least-privilege CI permissions. Live reviews contain specific feedback and appreciation. These are useful collaboration signals, without proving production readiness. [C1, C2, C4]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Opportunities for Improvement"
+                },
+                {
+                    "type": "p",
+                    "text": "Increase reviewer redundancy, reconcile conflicting guides and record setup blockers, pending requests and voluntary feedback. Current sentiment is unmeasured; friendly PR reviews cannot represent everyone who uses or leaves the project."
+                },
+                {
+                    "type": "h2",
+                    "text": "Historical Health Signals"
+                },
+                {
+                    "type": "p",
+                    "text": "The supplied Team Metric Report DPG records five non-Dependabot merges, four team-authored, for October 6–19; four and three respectively for October 20–November 2. Median creation-to-merge time changes from 50.3 to 2.7 hours. The later window was provisional on November 2 and includes a long-lived older PR. These UTC-window historical reports are neither first-response measurements nor evidence that effort or quality improved proportionately. [C5]"
+                }
+            ]
+        },
+        {
+            "kicker": "04 / CONTRIBUTOR EXPERIENCE",
+            "title": "Give newcomers a clear next step",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Contributor Journey • Discovery"
+                },
+                {
+                    "type": "p",
+                    "text": "Existing routes include GitHub, Open Source with SLU and its published project Slack channel. WWT collaboration is described historically; a current outreach calendar or conversion funnel was not verified. Improve discoverability by linking the user problem, contribution guide, architecture and three supported starter tasks from README. Invite people with relevant interests after mentor availability is confirmed. [C1, C6]"
+                },
+                {
+                    "type": "h2",
+                    "text": "First Impression"
+                },
+                {
+                    "type": "p",
+                    "text": "README explains staffing during inclement weather and now includes Tech Stack and Project Structure sections. CONTRIBUTING and the conduct policy exist. The longer onboarding guide still describes Render and a bearer-token browser flow, while current guidance describes cookies and infrastructure has evolved. Correct these conflicts and broken relative links before promoting a universal setup path. [C1, C2, C7]"
+                },
+                {
+                    "type": "h2",
+                    "text": "First Contribution"
+                },
+                {
+                    "type": "p",
+                    "text": "Available good first issue count is unverified. Bug, feature and development-task templates exist; a dedicated starter-task template does not. Setup is provisionally moderate to hard because two runtimes, MongoDB, authentication and integration configuration are involved; this is an assessment, not a timed novice study. A typical first-response baseline is unavailable."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Curate three tasks: reconcile one onboarding ambiguity; test a synthetic booking/cancellation journey for accessibility; add a focused regression around a clearly specified rule. Each needs purpose, files, acceptance criteria, checks and a named mentor.",
+                        "Allow asynchronous questions and non-code observations. A contributor should not need real volunteer records, shelter access or production credentials for a first task.",
+                        "Respond with a concrete next step within three working days. Split oversized work together; agree check-ins before reassigning inactive tasks."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Ongoing Engagement"
+                },
+                {
+                    "type": "p",
+                    "text": "Recognize useful contributions with consent and offer a second task aligned with the person’s interests. Progress from contribution to shadow review, scoped review ownership and a release rehearsal. Publish asynchronous summaries so work schedules, time zones, disability or equipment do not determine access to decisions. The aim is increasing capability and belonging, rather than maximizing issue counts."
+                }
+            ]
+        },
+        {
+            "kicker": "05 / ENGAGEMENT INFRASTRUCTURE",
+            "title": "Keep communication useful and supportable",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Engagement Tactics • Communication Channels"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Channel",
+                        "Purpose and proposed response goal",
+                        "Owner"
+                    ],
+                    "rows": [
+                        [
+                            "GitHub issues / PRs",
+                            "Technical questions, bugs, proposals and review; substantive response within three working days. Discussion availability unverified.",
+                            "Weekly triage maintainer with backup."
+                        ],
+                        [
+                            "Published SLU project Slack",
+                            "Short help, coordination and announcements; next scheduled working day. Summarize decisions in GitHub. Invitation validity unverified.",
+                            "Triage pair."
+                        ],
+                        [
+                            "Agreed stakeholder email / call",
+                            "Private workflow feedback and acceptance; acknowledge within three working days or agreed operational window.",
+                            "Mathew as proposed liaison until successor accepts."
+                        ]
+                    ],
+                    "widths": [
+                        0.23,
+                        0.54,
+                        0.23
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "CONTRIBUTING publishes the #project_shelter_volunteers channel. Validate access and monitoring before directing newcomers there. Working days mean Monday–Friday excluding announced breaks. Publish availability and distinguish project support from urgent shelter operations; route operational concerns to a verified organization contact. No new chat or forum is proposed without a moderator and demonstrated need. [C1]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Content and Outreach • Documentation"
+                },
+                {
+                    "type": "p",
+                    "text": "Prioritize one current setup path, synthetic booking/waitlist examples, role boundaries, and staging/release instructions. Review links monthly and update behavior guidance in the same PR as the behavior. A release note should explain what changed for volunteers or coordinators, known limitations and any required action."
+                },
+                {
+                    "type": "h2",
+                    "text": "Blog / Social Media"
+                },
+                {
+                    "type": "p",
+                    "text": "Propose one approved monthly update through existing OSS-SLU channels, prepared by the liaison: a useful workflow improvement, a contribution story or a supported task. Obtain consent for names and images; never share actual volunteer rosters or shelter-service details. These posts are planned, not completed outreach."
+                },
+                {
+                    "type": "h2",
+                    "text": "Events and Presentations"
+                },
+                {
+                    "type": "p",
+                    "text": "Hold one stakeholder demo each sprint and an optional monthly 30-minute onboarding session with an asynchronous recap. The final handoff presentation should demonstrate a staging workflow and explain unresolved risks."
+                },
+                {
+                    "type": "h2",
+                    "text": "Recognition and Rewards"
+                },
+                {
+                    "type": "p",
+                    "text": "Credit code, documentation, accessibility findings, testing, mentoring and domain feedback in release notes and CONTRIBUTORS with consent. Offer increased responsibility through readiness and explicit agreement. No payment or swag budget is assumed; do not rank contributors by commits, attendance or speed."
+                }
+            ]
+        },
+        {
+            "kicker": "06 / GOVERNANCE AND MODERATION",
+            "title": "Distribute responsibility with clear boundaries",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Governance and Decision-Making • Current Model"
+                },
+                {
+                    "type": "p",
+                    "text": "CONTRIBUTORS identifies a Tech Lead and two developers, while CONTRIBUTING requires discussion of significant work and focused PRs. No standalone governance document or tracked CODEOWNERS file was found. Repository permissions and protection rules were not verified. The three sampled approvals and merges came from Mathew; this indicates concentration in the sample, not exclusive authority. [C1, C4]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Roles and Responsibilities"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Maintainers: proposed Mathew and one consenting successor/backup, coordinating review, releases and triage. Document actual permissions. OSS-SLU owns program continuity; shelter representatives validate operational workflows through an agreed liaison. WWT may advise when available; historical involvement does not establish current operational ownership.",
+                        "Core contributors: people who deliver useful changes, explain trade-offs, review constructively and understand privacy. Grant scoped permissions after readiness discussion. Contributors: anyone providing code, docs, tests, design or domain feedback. Users: volunteers and coordinators whose participation informs priorities without technical obligations."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Evolution Plan"
+                },
+                {
+                    "type": "p",
+                    "text": "Propose one independent approval for ordinary changes. Access, booking-integrity, data or deployment changes need a short decision record, a second qualified perspective and operational acceptance where relevant; seek external expertise when the pair lacks it. The author cannot approve their own work. Record urgent exceptions and arrange follow-up review. Expand governance only with sustained participation and willing owners."
+                },
+                {
+                    "type": "h2",
+                    "text": "Code of Conduct and Moderation • Code of Conduct"
+                },
+                {
+                    "type": "p",
+                    "text": "Status: published Contributor Covenant 2.0 at https://github.com/oss-slu/shelter_volunteers/blob/main/CODE_OF_CONDUCT.md . The published reporting contact is oss@slu.edu; monitored coverage has not been verified. The policy provides correction, warning, temporary-ban and permanent-ban stages. Confirm the responsible program contacts and a backup before wider recruitment. [C1]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Moderation Guidelines"
+                },
+                {
+                    "type": "p",
+                    "text": "Hide spam using actual platform permissions and record reasons. Receive conduct reports privately, preserve essential evidence and apply proportionate action. Propose acknowledgement within two working days; publish coverage gaps. A reported maintainer recuses, with a second contact handling review and appeals. Communicate outcomes without exposing reports. Route credible threats through appropriate platform or organizational channels. Document vulnerability reporting separately because no dedicated security policy was found."
+                }
+            ]
+        },
+        {
+            "kicker": "07 / ONBOARDING AND DOCUMENTATION",
+            "title": "Make a first contribution possible without live data",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Onboarding and Documentation • Contributor Documentation"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Resource",
+                        "Observed status and next action"
+                    ],
+                    "rows": [
+                        [
+                            "README and CONTRIBUTING",
+                            "Present; current README adds stack/structure. Repair malformed links and reconcile detailed guidance."
+                        ],
+                        [
+                            "Developer setup",
+                            "Present; server README dependency step is incomplete. Provide one verified path with configuration boundaries."
+                        ],
+                        [
+                            "Architecture documentation",
+                            "SYSTEM_DESIGN exists; refresh October CI/deployment and reminder assumptions against source 3239cc0."
+                        ],
+                        [
+                            "Code style / testing guide",
+                            "CODING_STANDARDS and workflows exist; consolidate exact checks, runtimes, mocked paths and skip reporting."
+                        ],
+                        [
+                            "Release process",
+                            "Build/attestation and staging sync configurations exist; end-to-end release and recovery acceptance unverified."
+                        ]
+                    ],
+                    "widths": [
+                        0.3,
+                        0.7
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Issue and PR Templates"
+                },
+                {
+                    "type": "p",
+                    "text": "Bug, feature and development-task templates exist. A good-first-issue template is absent. The actual PR template asks what, why, how and screenshots, while the onboarding blog shows a stronger checklist. Add acceptance evidence, checks run, skipped tests and relevant documentation changes to the actual template. Screenshots apply only to visual changes. [C1, C2]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Onboarding Resources"
+                },
+                {
+                    "type": "p",
+                    "text": "A cross-team guide exists, but its hosting/authentication account is stale in places. A maintained video walkthrough, recurring office hours and formal mentorship program were not verified. Propose a text-first synthetic walkthrough and an optional captioned recording. A live slot needs a named mentor and must not be the only route to help."
+                },
+                {
+                    "type": "h2",
+                    "text": "Minimum Successful Rehearsal"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Follow README from a clean checkout using approved test configuration. Record elapsed setup time and blockers rather than claiming a setup-time target has already been achieved.",
+                        "With backend dependencies installed, run PYTHONPATH=. python -m pytest from server/. From the root, run CI=true npm test --prefix client_app -- --watchAll=false, npm run lint --prefix client_app and npm run build --prefix client_app.",
+                        "Record passed, failed and skipped totals. Mongo integration fixtures can skip when Docker is unavailable; a green exit alone does not prove integration coverage. Never use actual volunteer records or production credentials for onboarding."
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Current test workflows use Python 3.10 and Node 18. Agree a supported toolchain rather than treating those configured versions as permanent choices. [C7]"
+                }
+            ]
+        },
+        {
+            "kicker": "08 / STRATEGIC EXECUTION",
+            "title": "Use a small, repeatable operating rhythm",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Building Activities • Regular Rhythms"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Weekly triage: 30 minutes, rotating between two maintainers; answer requests, assign reviewers, inspect aging work and hand over unresolved items.",
+                        "Sprint demonstration: 30 minutes every two weeks with the stakeholder liaison; show a booking or roster workflow and record acceptance questions without private data.",
+                        "Monthly onboarding and health review: optional 30-minute help slot plus an asynchronous route; inspect blockers, workload and response patterns, then change one practice."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Special Events"
+                },
+                {
+                    "type": "p",
+                    "text": "Plan an end-of-cohort staging handoff demonstration for incoming maintainers and OSS-SLU, with shelter representatives where available. A small contribution workshop in days 31–60 is conditional on three supported tasks and mentor coverage. No public launch, conference appearance or recruitment campaign is claimed as completed."
+                },
+                {
+                    "type": "h2",
+                    "text": "90-Day Action Plan"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Window",
+                        "Actions and proposed owner",
+                        "Completion evidence"
+                    ],
+                    "rows": [
+                        [
+                            "Days 1–14",
+                            "Mathew confirms successor, liaison and backup; verifies reporting and operational contacts. Danial/Orhan, subject to consent, rehearse setup and scope starter tasks.",
+                            "Accepted owners; recorded blockers; three mentored issues."
+                        ],
+                        [
+                            "Days 15–30",
+                            "Maintainer pair reconciles guides, records checks and holds a booking/roster walkthrough.",
+                            "Current setup path; two reviewers can explain boundaries."
+                        ],
+                        [
+                            "Days 31–60",
+                            "Mentors support two first contributions, one non-code; invite return participation.",
+                            "Useful completed artifacts and voluntary feedback."
+                        ],
+                        [
+                            "Days 61–90",
+                            "Incoming pair leads staging release/recovery rehearsal and revisits capacity with OSS-SLU.",
+                            "Observed acceptance results, updated risks and next-quarter owners."
+                        ]
+                    ],
+                    "widths": [
+                        0.17,
+                        0.53,
+                        0.3
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Day 1 is acceptance of the plan; calendar dates depend on incoming-team and stakeholder availability. The work advances the Product Strategy’s reliable booking, scoped rosters and verified staging handoff. Stop expanding outreach when maintainers cannot support existing contributors."
+                },
+                {
+                    "type": "callout",
+                    "title": "Capacity trigger",
+                    "text": "If fewer than two stewards accept the next two weeks of coverage, reduce events and recruitment, publish response windows and request OSS-SLU continuity support. Keep intake expectations clear."
+                }
+            ]
+        },
+        {
+            "kicker": "09 / SUSTAINABILITY AND HANDOFF",
+            "title": "Transfer working knowledge and accountable access",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Sustainability and Handoff • Long-term Maintenance"
+                },
+                {
+                    "type": "p",
+                    "text": "Maintain a small client-aligned core with a consenting technical pair and OSS-SLU continuity support. Establish who owns hosting, domains, data, accounts and operational incidents. Historical WWT meetings and a staging branch do not establish a current support contract or a functioning deployment. [C6–C8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Succession Planning"
+                },
+                {
+                    "type": "p",
+                    "text": "Purpose, contribution and architecture documentation exist; contact coverage and operational acceptance remain unverified. Transfer booking capacity/overlap behavior, cancellation and waitlist promotion, roster permissions, authentication, MongoDB recovery, reminder limitations and artifact provenance. A successor is ready after explaining risks, reviewing a change and leading a supervised synthetic staging rehearsal."
+                },
+                {
+                    "type": "h2",
+                    "text": "Handoff Plan"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Record the exact target revision and reconcile all guidance with source 3239cc0 or a later explicitly reviewed release. Preserve the known-risk backlog and owner for each acceptance question.",
+                        "Inventory actual repository, CI, registry, hosting, domain, database, identity and email access. Transfer privately through approved channels, verify the successor can use it and retire obsolete access; never copy credential values into documents.",
+                        "Run backend and frontend checks with recorded pass/fail/skip totals. Demonstrate synthetic booking, capacity/overlap rejection, cancellation, waitlist behavior and own-shelter versus other-shelter roster access. Record observed outcomes instead of inferring them from merged PRs.",
+                        "Restore a non-production MongoDB backup; rehearse the actual staging deployment and rollback process. Verify image/artifact identity, routing, cookie behavior and any scheduler side effects with the responsible platform owner.",
+                        "Incoming maintainers run the final session and next triage rotation. Obtain explicit OSS-SLU and operational-stakeholder acceptance; record unresolved capacity or deployment gaps."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Resource Requirements • Time Commitment"
+                },
+                {
+                    "type": "p",
+                    "text": "Proposed weekly allocation across two maintainers: 2.5 hours responding to issues/PRs, one hour triage/mentoring, one hour documentation/content and 0.5 hour measurement/liaison work. Five shared hours exclude feature development and urgent operational incidents; those require separate commitments."
+                },
+                {
+                    "type": "h2",
+                    "text": "Tools and Services"
+                },
+                {
+                    "type": "p",
+                    "text": "Use existing GitHub, SLU Slack and approved stakeholder channels; no new paid community service is planned. Hosting, registries, MongoDB, identity and email may incur costs. Budget and support ownership are unverified; confirm bills, access continuity and spending authority before handoff."
+                }
+            ]
+        },
+        {
+            "kicker": "10 / RISKS AND ITERATION",
+            "title": "Change the plan when the evidence changes",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Risks and Mitigation"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Risk • impact / probability",
+                        "Mitigation and trigger"
+                    ],
+                    "rows": [
+                        [
+                            "Reviewer loss • High / High",
+                            "Establish two stewards and backup coverage. Below two available maintainers, reduce outreach and request program support."
+                        ],
+                        [
+                            "Support overload • High / Medium",
+                            "Limit active mentored tasks to three. More than 10% of requests overdue at two consecutive health reviews triggers reduced outreach and simpler scope."
+                        ],
+                        [
+                            "Privacy / access mistakes • High / Medium",
+                            "Use synthetic data and verify scope boundaries. Route credible incidents privately and involve responsible operational owners."
+                        ],
+                        [
+                            "Onboarding abandonment • Medium / Medium",
+                            "Observe setup; support non-code paths. If two newcomers hit the same blocker, repair it before further invitations."
+                        ],
+                        [
+                            "Launch or reminder assumptions • High / Medium",
+                            "Require observed staging evidence. A workflow file, synced branch or email unit test does not establish end-to-end readiness."
+                        ]
+                    ],
+                    "widths": [
+                        0.35,
+                        0.65
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Measurement and Iteration • How We Will Track Progress"
+                },
+                {
+                    "type": "p",
+                    "text": "Weekly, record new human requests, first substantive other-human replies, unanswered items, task stage and reviewer workload. Keep first response separate from creation-to-merge time. Exclude bots and author self-replies; retain missing responses as pending, not zero. CHAOSS provides the measurement basis. Publish counts and sample limits with any median. [C10]"
+                },
+                {
+                    "type": "p",
+                    "text": "Monthly, assess first-task completion, second contributions within 30 days, recurring setup blockers, review redundancy and optional feedback. Announce working days and holidays before calculating three-working-day attainment. Count documentation, testing and domain work. Do not infer demographics from profiles or rank volunteers; obtain product-adoption data through an agreed, privacy-respecting operational process."
+                },
+                {
+                    "type": "p",
+                    "text": "By day 30, ask two willing newcomers and one shelter-side representative about friction and usefulness. These conversations are planned, not completed research. Record decisions, owners and review dates. Review this strategy monthly and at handoff; a repeated response miss changes capacity, setup failures change instructions and workflow concerns change the product backlog."
+                },
+                {
+                    "type": "h2",
+                    "text": "Retrospective Questions"
+                },
+                {
+                    "type": "p",
+                    "text": "Are we attracting relevant skills? Are first contributions easier? Do people feel heard, and what evidence supports that? Are replies timely enough? What should continue, improve or stop? Which activities consume effort without improving scheduling reliability or contributor capability?"
+                }
+            ]
+        },
+        {
+            "kicker": "11 / APPENDIX",
+            "title": "Feedback and comparative community analysis",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Member Feedback"
+                },
+                {
+                    "type": "p",
+                    "text": "The supplied November 2 Team Metric Report DPG identifies starting reviewable work earlier and tracking deployment readiness separately as process actions. For Shelter Volunteers, it prioritizes staging checks of scheduling, calendar export and date ordering. It records no verified customer survey or team-satisfaction survey. This strategy translates those reported concerns into early reviewer assignment, explicit verification and a staging handoff rehearsal. [C5]"
+                },
+                {
+                    "type": "p",
+                    "text": "The historical WWT leadership blog describes biweekly reviews, backlog refinement and external technical guidance. The documentation dates to 2025; its later merge does not prove those activities were newly performed in Fall 2026. Meeting notes and attendee-level feedback were not inspected. Current review comments provide narrower direct evidence: Mathew welcomed the README update, approved mocked sign-up tests and endorsed restricted CI permissions. [C4, C6]"
+                },
+                {
+                    "type": "p",
+                    "text": "No separate Community Building Checkpoint, earlier Community Strategy draft, draft-review comments, current sentiment survey or production-adoption baseline was supplied. The cross-team onboarding guide is a relevant community artifact, with stale sections that require correction. Future feedback should be linked to a dated decision and returned to the participant, rather than collected only for assessment. Assigned readings and guest-speaker notes were unavailable; public references inform the community-management analysis."
+                },
+                {
+                    "type": "h2",
+                    "text": "Competitive Community Analysis"
+                },
+                {
+                    "type": "p",
+                    "text": "Sahana Eden is an adjacent humanitarian-software community. Its official contribution page distinguishes short issues, longer feature blueprints, documentation maintenance and module stewardship. Adapt those pathways into scoped first tasks and increasing responsibility. Shelter Volunteers does not need Eden’s full platform or organizational scale to use that pattern. No comparison of their community size or response performance was conducted. [C12]"
+                },
+                {
+                    "type": "p",
+                    "text": "The Open Source Way offers a second practice benchmark: deliberate onboarding, recognition and leadership continuity. Apply it through text-first help, credit for non-code work and successor rehearsals. These are public community-management references, not claimed course assignments or evidence that this project has already achieved inclusion. [C11]"
+                }
+            ]
+        },
+        {
+            "kicker": "12 / APPENDIX",
+            "title": "Community decisions and project evidence",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Decision Log • Proposed December 3, 2026"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "C-D1: Develop a maintainer pair before broad recruitment. Sampled reviews are concentrated; cohort turnover makes knowledge transfer essential. Review at handoff.",
+                        "C-D2: Keep GitHub and the published SLU project channel. Add another channel only when demand and a willing moderator justify maintenance. Review after 30 days.",
+                        "C-D3: Use a three-working-day human-response goal within five shared hours. Historical merge lead times and a small PR sample cannot substitute for complete response measurement. Review monthly.",
+                        "C-D4: Offer non-code first tasks with synthetic information. Participation must not require privileged access or coding expertise. Review after the first two onboarding sessions.",
+                        "C-D5: Treat staging acceptance and independent review as explicit work. A merged change, automated staging sync or a named attestation workflow is insufficient acceptance evidence. Review each release."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Evidence Register • Project and Measurement Sources"
+                },
+                {
+                    "type": "p",
+                    "text": "Local source references use verified main revision 3239cc03f16ca5e65cc1cab6dc910f1ed0a98f0a, dated November 24, 2026 in Chicago. Sources were reviewed December 3. Future commitments remain proposals until their owners accept them."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[C1] CONTRIBUTORS.md:5–9; CONTRIBUTING.md:5–55, 126–136; CODE_OF_CONDUCT.md:59–113; CODING_STANDARDS.MD; .github/ISSUE_TEMPLATE and pull_request_template.md. Roster, contribution, contact and moderation evidence.",
+                        "[C2] README.md:5–112; server/README.md:4–15; .github/blog/Onboarding_Guide.md:41–47, 185–208, 211–252. Current entry guidance and conflicting historical onboarding content.",
+                        "[C3] source/measure_repository.py and source/repository_metrics.json. Reproduction uses --repo and --ref 3239cc03f16ca5e65cc1cab6dc910f1ed0a98f0a. Counts are reachable source-history, not unique people or PRs.",
+                        "[C4] source/live_pr_sample.json; https://github.com/oss-slu/shelter_volunteers/pull/488 ; https://github.com/oss-slu/shelter_volunteers/pull/487 ; https://github.com/oss-slu/shelter_volunteers/pull/486 . Exact timestamps, query and sample limitations are retained; see page 13.",
+                        "[C5] Supplied Team Metric Report DPG, prepared November 2, 2026: throughput comparison, Shelter Volunteers interpretation, merge lead time and action items. Later-period values provisional; UTC windows differ from Chicago Git windows."
+                    ]
+                }
+            ]
+        },
+        {
+            "kicker": "13 / APPENDIX",
+            "title": "Methods, public references and evidence limits",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Live PR Sample • Collection and Interpretation"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Public PR • created (Chicago)",
+                        "First other-human response",
+                        "Creation to merge"
+                    ],
+                    "rows": [
+                        [
+                            "#488 • Nov 22",
+                            "49h 12m 02s",
+                            "49h 12m 18s"
+                        ],
+                        [
+                            "#487 • Nov 22",
+                            "17h 32m 55s",
+                            "17h 33m 09s"
+                        ],
+                        [
+                            "#486 • Nov 19",
+                            "73h 20m 10s",
+                            "73h 20m 40s"
+                        ]
+                    ],
+                    "widths": [
+                        0.35,
+                        0.34,
+                        0.31
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Query: is:merged created:2026-09-05..2026-12-03 -author:app/dependabot, repository oss-slu/shelter_volunteers, created descending, first three results. Read metadata plus comments/reviews; exclude bots and authors from first response. All qualifying responses were Mathew’s reviews. This merged-only, nonrandom sample omits open/abandoned work; no population baseline or response-goal achievement is inferred. Human-account attribution does not establish unaided authorship. [C4]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Evidence Register • Additional Sources"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[C6] .github/blog/WWT_Strategic_Meetings_Leadership.md:8–12, 59–89, 116–135; commit 75563e0 (December 2, 2025). Historical leadership account, not current meeting attendance or approval.",
+                        "[C7] .github/workflows/{pytest,node.js,build-attest,sync-staging-main}.yml; client_app/package.json; server/tests/conftest.py:17–31. Current test/build configuration and Docker-dependent integration-test skips; no production certification.",
+                        "[C8] docs/SYSTEM_DESIGN.md:11–39 and deployment/authentication sections. Useful October context, with known deployment/reminder drift to reconcile against current code.",
+                        "[C9] Supplied Community Strategy.pdf and Open Source with SLU, Appendix C §4: https://github.com/oss-slu/handbook_tech_lead/blob/main/C.%20Templates.md . Retrieved template blob 10512f3d4da5296947b3e63fd44e644474b98b5c.",
+                        "[C10] CHAOSS, Time to First Response: https://www.chaoss.community/kb/metric-time-to-first-response/ .",
+                        "[C11] The Open Source Way, Essentials of Building a Community: https://guidebook.theopensourceway.org/getting-started/essentials-of-building-a-community .",
+                        "[C12] Sahana Eden, official How to Contribute section: https://eden.sahanafoundation.org/wiki/Main_Page#How_to_Contribute ."
+                    ]
+                },
+                {
+                    "type": "callout",
+                    "title": "Evidence limits",
+                    "text": "No full community census, complete response population, current sentiment survey, production usage baseline, monitored-contact confirmation or stakeholder acceptance was established. Resolve these gaps through the first planned review and handoff."
+                }
+            ]
+        }
+    ]
+}
