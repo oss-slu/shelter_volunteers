@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSignOutAlt, faUserCircle, faHouse } from "@fortawesome/free-solid-svg-icons"; // <-- Import faUserCircle
+import { faSignOutAlt, faUserCircle, faHouse } from "@fortawesome/free-solid-svg-icons";
 import { useSidebar } from "../contexts/DashboardContext";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useCurrentDashboard } from "../contexts/DashboardContext";
@@ -12,6 +12,7 @@ export const Header = ({ user }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { currentDashboard } = useCurrentDashboard();
+  const name = user?.name || "Volunteer";
 
   // Determine the base path for the current dashboard type (e.g., /volunteer-dashboard)
   const dashboardBasePath = currentDashboard
@@ -49,32 +50,22 @@ export const Header = ({ user }) => {
           className="dropdown-menu-button"
           aria-expanded={userMenuOpen}
           aria-label="Open account menu">
-          <img src={user.picture} alt={user.name} className="user-avatar" />
-          <span className="dropdown-name">{user.name}</span>
+          {user?.picture ? (
+            <img src={user.picture} alt="" className="user-avatar" />
+          ) : (
+            <span className="user-avatar user-avatar--fallback" aria-hidden="true">
+              {name.charAt(0).toUpperCase()}
+            </span>
+          )}
+          <span className="dropdown-name">{name}</span>
         </button>
         {userMenuOpen && (
           <div className="dropdown-menu-item">
-            <div className="sidebar-header">{user.email}</div>
-            {location.pathname.startsWith("/volunteer-dashboard") ? (
-              <button
-                type="button"
-                className="dropdown-item"
-                role="menuitem"
-                onClick={() => {
-                  // Navigate before closing the menu. Closing first unmounts this control and can
-                  // cancel React Router's Link navigation on subsequent clicks.
-                  navigate("/volunteer-dashboard/profile");
-                  setUserMenuOpen(false);
-                }}>
-                <FontAwesomeIcon icon={faUserCircle} />
-                View Profile
-              </button>
-            ) : (
-              <button type="button" onClick={handleProfileClick} className="dropdown-item">
-                <FontAwesomeIcon icon={faUserCircle} />
-                View Profile
-              </button>
-            )}
+            <div className="sidebar-header">{user?.email}</div>
+            <button type="button" onClick={handleProfileClick} className="dropdown-item">
+              <FontAwesomeIcon icon={faUserCircle} />
+              View Profile
+            </button>
             <button
               type="button"
               onClick={() => {

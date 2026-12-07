@@ -45,7 +45,7 @@ function DashboardSelection({ dashboards, onSelectDashboard }) {
           <div className="dashboard-selection-hero-accent" aria-hidden="true">
             <span>{dashboards.length}</span>
             <span>
-              workspaces
+              {dashboards.length === 1 ? "workspace" : "workspaces"}
               <br />
               ready for you
             </span>

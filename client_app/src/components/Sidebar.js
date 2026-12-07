@@ -14,6 +14,9 @@ export const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [menuItems, setMenuItems] = useState([]);
+  const currentPath = location.pathname.endsWith("/")
+    ? location.pathname.slice(0, -1)
+    : location.pathname;
 
   useEffect(() => {
     if (currentDashboard) {
@@ -75,7 +78,7 @@ export const Sidebar = () => {
               <button
                 type="button"
                 onClick={() => navigate(currentDashboard.path)}
-                className={`nav-button ${location.pathname.replace(/\/+$/, "") === currentDashboard.path ? "active" : ""}`}>
+                className={`nav-button ${currentPath === currentDashboard.path ? "active" : ""}`}>
                 <FontAwesomeIcon icon={faTableColumns} />
                 Dashboard Home
               </button>

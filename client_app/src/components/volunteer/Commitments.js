@@ -225,7 +225,7 @@ function Commitments() {
           </button>
         </div>
       </div>
-      {hasShifts && <ExportAllShiftsButton shifts={shifts} />}
+      {hasShifts && <ExportAllShiftsButton shifts={orderedShifts} />}
       {viewMode === VIEW_CALENDAR && (
         <div id="commitments-calendar-panel" role="tabpanel" aria-label="Calendar view">
           <VolunteerShiftCalendar shifts={orderedShifts} />
